@@ -70,6 +70,16 @@ static int cmd_si(char *args){
   return 0;
 }
 static int cmd_info(char *args){
+  char *arg = strtok(NULL," ");
+  if (!strcmp(arg,"r")) {
+    isa_reg_display();
+  }
+  else if(!strcmp(arg,"w")){
+
+  }
+  else{
+    printf("Unknown command '%s'\n", arg);
+  }
   return 0;
 }
 static int cmd_help(char *args);
@@ -86,7 +96,8 @@ static struct {
   /* TODO: Add more commands */
   { "si", "Step by step execute N instruction of the program, "
            "if N is NULL, the default value is 1", cmd_si },
-  { "info", "", cmd_info }
+  { "info", "Print watchpoints,"
+    "Display watchpoints", cmd_info }
 };
 
 #define NR_CMD ARRLEN(cmd_table)
@@ -109,7 +120,7 @@ static int cmd_help(char *args) {
         return 0;
       }
     }
-    printf("Unknown command '%s'\n", args);
+    printf("Unknown command '%s'\n", arg);
   }
   return 0;
 }
