@@ -47,41 +47,42 @@ static int cmd_c(char *args) {
   return 0;
 }
 
-
 static int cmd_q(char *args) {
   nemu_state.state = NEMU_QUIT;
   return -1;
 }
-// static int cmd_si(char *args){
-//   char *arg = strtok(NULL," ");
-//   int x = 0;
-//   if (arg == NULL) {
-//     x = 1;
-//     cpu_exec(1);
-//     return 0;
-//   }
-//   sscanf(arg, "%d", &x);
-//   if (x <= 0) {
-//     printf("Unknown command '%s'\n", arg);
-//   }
-//   else{
-//     cpu_exec(x);
-//   }
-//   return 0;
-// }
-// static int cmd_info(char *args){
-//   char *arg = strtok(NULL," ");
-//   if (!strcmp(arg,"r")) {
-//     isa_reg_display();
-//   }
-//   else if(!strcmp(arg,"w")){
 
-//   }
-//   else{
-//     printf("Unknown command '%s'\n", arg);
-//   }
-//   return 0;
-// }
+static int cmd_si(char *args){
+  char *arg = strtok(NULL," ");
+  int x = 0;
+  if (arg == NULL) {
+    x = 1;
+    cpu_exec(1);
+    return 0;
+  }
+  sscanf(arg, "%d", &x);
+  if (x <= 0) {
+    printf("Unknown command '%s'\n", arg);
+  }
+  else{
+    cpu_exec(x);
+  }
+  return 0;
+}
+
+static int cmd_info(char *args){
+  char *arg = strtok(NULL," ");
+  if (!strcmp(arg,"r")) {
+    isa_reg_display();
+  }
+  else if(!strcmp(arg,"w")){
+
+  }
+  else{
+    printf("Unknown command '%s'\n", arg);
+  }
+  return 0;
+}
 static int cmd_help(char *args);
 
 static struct {
@@ -91,13 +92,13 @@ static struct {
 } cmd_table [] = {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
-  { "q", "Exit NEMU", cmd_q }
+  { "q", "Exit NEMU", cmd_q },
 
   /* TODO: Add more commands */
-  // { "si", "Step by step execute N instruction of the program, "
-  //          "if N is NULL, the default value is 1", cmd_si }
-  // { "info", "Print watchpoints,"
-  //   "Display watchpoints", cmd_info }
+  { "si", "Step by step execute N instruction of the program, "
+           "if N is NULL, the default value is 1", cmd_si },
+  { "info", "Print watchpoints,"
+    "Display watchpoints", cmd_info }
 };
 
 #define NR_CMD ARRLEN(cmd_table)
