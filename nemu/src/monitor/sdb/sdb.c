@@ -75,9 +75,6 @@ static int cmd_info(char *args){
   if (!strcmp(arg,"r")) {
     isa_reg_display();
   }
-  else if(!strcmp(arg,"w")){
-
-  }
   else{
     printf("Unknown command '%s'\n", arg);
   }
@@ -97,7 +94,7 @@ static struct {
   /* TODO: Add more commands */
   { "si", "Step by step execute N instruction of the program, "
            "if N is NULL, the default value is 1", cmd_si },
-  { "info", "Print watchpoints,"
+  { "info", "Print register state,"
     "Display watchpoints", cmd_info }
 };
 
