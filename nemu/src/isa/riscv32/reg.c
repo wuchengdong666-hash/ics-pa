@@ -25,7 +25,7 @@ const char *regs[] = {
 
 void isa_reg_display() {
   for (int i=0;i<32;i++) {
-    printf("%-24s%-24x\n",regs[i],cpu.gpr[i]);
+    printf("%-24s0x%-24x\n",regs[i],cpu.gpr[i]);
   }
   return;
 }
